@@ -1,0 +1,27 @@
+name,phone,email,company,city,source,notes
+Ahmed Mohamed,01001234567,contact@example.com,Nile Dental Clinic,Cairo,instagram,hot
+أحمد محمد,+20 100 123 4567,,Nile Dental,Cairo,whatsapp,
+Ahmed Mohamed,,contact@example.com,Nile Dental Clinic,Cairo,referral,called twice
+Sara Khaled,0501234567,contact@example.com,Glow Clinic LLC,Dubai,instagram,
+Sara Khalid,+971 50 123 4567,contact@example.com,Glow Clinic,Dubai,website,
+Mohammed Ali,+966 55 123 4567,contact@example.com,Riyadh Care,Riyadh,linkedin,
+محمد علي,00966551234567,,Riyadh Care,Riyadh,whatsapp,
+Fatima Al Zahra,+971521234567,contact@example.com,Desert Rose Spa,Abu Dhabi,instagram,vip
+فاطمة الزهراء,+971 52 123 4567,,Desert Rose,Abu Dhabi,referral,
+Omar Farouk,01112345678,contact@example.com,Farouk Law Firm,Giza,website,
+Omar Farouk,00201112345678,contact@example.com,Farouk Law,Giza,instagram,
+Layla Hassan,01223456789,contact@example.com,Hassan Interiors,Alexandria,referral,
+ليلى حسن,+201223456789,contact@example.com,Hassan Interiors,Alexandria,whatsapp,
+Khalid Mansour,+965 9912 3456,contact@example.com,Mansour Trading,Kuwait City,linkedin,
+Noor Al Din,+974 5512 3456,contact@example.com,Doha Wellness,Doha,instagram,
+Huda Samir,01098765432,not-an-email,Samir Pharmacy,Cairo,walk-in,
+Youssef Nader,,contact@example.com,Nader Fit,Cairo,instagram,needs call
+Youssef Nader,01512345678,,Nader Fit Gym,Cairo,whatsapp,
+Mona Adel,01055512345,contact@example.com,Adel Beauty,Cairo,instagram,
+Mona Adel,01055512346,contact@example.com,Adel Interiors,Alexandria,website,different person same name
+Tarek Aziz,+20 100 555 9999,contact@example.com,Aziz Auto,Nasr City,referral,
+,01077788899,contact@example.com,,Cairo,imported,
+Rania Sobhy,12345,contact@example.com,Sobhy Consulting,Cairo,imported,bad phone
+Karim Wagdy,٠١٠٠١٢٣٤٥٦٨,contact@example.com,Wagdy Media,Cairo,whatsapp,arabic digits
+Dina Mostafa,+971 55 987 6543,contact@example.com,Mostafa Design,Sharjah,linkedin,
+Hassan Ibrahim,+966501234567,contact@example.com,Ibrahim Logistics,Jeddah,website,

@@ -1,0 +1,439 @@
+{
+  "_note": "بيانات متحقق منها من المصادر الرسمية فقط بتاريخ 2026-12-20. الحالة والموعد لكل منحة في status/deadline/deadline_note مع source_url. المواعيد تتغير كل دورة — راجع المصدر الرسمي قبل التقديم.",
+  "verified_at": "2026-12-20",
+  "scholarships": [
+    {
+      "country": "UK",
+      "deadline": null,
+      "degree_levels": [
+        "masters"
+      ],
+      "documents": [
+        "passport",
+        "transcript",
+        "degree certificate",
+        "2 reference letters",
+        "essays"
+      ],
+      "fields": [
+        "any"
+      ],
+      "funding": "full",
+      "id": "chevening",
+      "language": null,
+      "max_age": null,
+      "min_gpa": null,
+      "min_work_years": 2,
+      "name": "Chevening Scholarship",
+      "nationalities": [
+        "EG",
+        "any"
+      ],
+      "official_url": "https://www.chevening.org/scholarships/application-timeline/",
+      "status": "closed",
+      "deadline_note": "دورة أغسطس–أكتوبر 2026 أُغلقت؛ الدورة القادمة غير معلنة رسميًا",
+      "source_url": "https://www.chevening.org/scholarships/application-timeline/",
+      "verified_at": "2026-12-20",
+      "notes_ar": "لا شرط IELTS مركزي من Chevening؛ شرط اللغة تحدده الجامعة. خبرة سنتين (2,800 ساعة) وعودة لبلد المنحة سنتين.",
+      "min_age": null
+    },
+    {
+      "country": "USA",
+      "deadline": null,
+      "degree_levels": [
+        "masters"
+      ],
+      "documents": [
+        "passport",
+        "transcript",
+        "degree certificate",
+        "TOEFL/IELTS",
+        "personal statement"
+      ],
+      "fields": [
+        "any"
+      ],
+      "funding": "full",
+      "id": "fulbright-eg",
+      "language": {
+        "min": 6.5,
+        "type": "IELTS"
+      },
+      "max_age": null,
+      "min_gpa": null,
+      "min_work_years": 0,
+      "name": "Fulbright Egypt (Master's)",
+      "nationalities": [
+        "EG"
+      ],
+      "official_url": "https://fulbright-egypt.org/program/student/",
+      "status": "closed",
+      "deadline_note": "دورة AY2027-2028 مغلقة؛ الدورة القادمة غير معلنة على الموقع الرسمي",
+      "source_url": "https://fulbright-egypt.org/program/student/",
+      "verified_at": "2026-12-20",
+      "notes_ar": "مصريون مقيمون في مصر. تقدير Good على الأقل (Very Good للعلوم). IELTS 6.5 أو بدائله الرسمية.",
+      "min_age": null
+    },
+    {
+      "country": "Germany",
+      "deadline": null,
+      "degree_levels": [
+        "masters",
+        "phd"
+      ],
+      "documents": [
+        "passport",
+        "transcript",
+        "degree certificate",
+        "work certificate",
+        "motivation letter"
+      ],
+      "fields": [
+        "engineering",
+        "business",
+        "public health",
+        "agriculture",
+        "economics"
+      ],
+      "funding": "full",
+      "id": "daad-epos",
+      "language": null,
+      "max_age": null,
+      "min_gpa": null,
+      "min_work_years": 2,
+      "name": "DAAD EPOS",
+      "nationalities": [
+        "EG",
+        "any"
+      ],
+      "official_url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database?detail=50076777",
+      "status": "open",
+      "deadline_note": "مفتوحة حسب الكورس: قائمة 2027/2028 منشورة ولا موعد مركزي — الموعد على صفحة كل كورس",
+      "source_url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database?detail=50076777",
+      "verified_at": "2026-12-20",
+      "notes_ar": "التقديم للكورس مباشرة لا لـDAAD. خبرة سنتين، ونتيجة ضمن الثلث الأعلى. أهلية مصر في قائمة الدول الحالية تحتاج تأكيدًا من قائمة DAAD عند اختيار الكورس.",
+      "min_age": null
+    },
+    {
+      "country": "EU",
+      "deadline": null,
+      "degree_levels": [
+        "masters"
+      ],
+      "documents": [
+        "passport",
+        "transcript",
+        "degree certificate",
+        "CV",
+        "motivation letter"
+      ],
+      "fields": [
+        "any"
+      ],
+      "funding": "full",
+      "id": "erasmus-mundus",
+      "language": null,
+      "max_age": null,
+      "min_gpa": null,
+      "min_work_years": 0,
+      "name": "Erasmus Mundus Joint Masters",
+      "nationalities": [
+        "any"
+      ],
+      "official_url": "https://erasmus-plus.ec.europa.eu/opportunities/individuals/students/erasmus-mundus-joint-masters",
+      "status": "open",
+      "deadline_note": "نافذة التقديم المعتادة أكتوبر–يناير؛ الموعد الدقيق على موقع كل برنامج",
+      "source_url": "https://erasmus-plus.ec.europa.eu/opportunities/individuals/students/erasmus-mundus-joint-masters",
+      "verified_at": "2026-12-20",
+      "notes_ar": "كل المجالات وكل الجنسيات من حيث المبدأ؛ الشروط واللغة حسب البرنامج. المنحة الكاملة لأفضل المتقدمين وليست مضمونة لكل مقبول.",
+      "min_age": null
+    },
+    {
+      "country": "Japan",
+      "deadline": null,
+      "degree_levels": [
+        "bachelors",
+        "masters",
+        "phd"
+      ],
+      "documents": [
+        "passport",
+        "transcript",
+        "research plan",
+        "recommendation letter"
+      ],
+      "fields": [
+        "any"
+      ],
+      "funding": "full",
+      "id": "mext",
+      "language": null,
+      "max_age": 34,
+      "min_gpa": 3.0,
+      "min_work_years": 0,
+      "name": "MEXT Scholarship",
+      "nationalities": [
+        "EG"
+      ],
+      "official_url": "https://www.eg.emb-japan.go.jp/itpr_en/11_000001_00151.html?fbclid=IwAR1UIWbXcwt8gAGywiZK1lQlMckKbayr5lgo17QK8LUvs-6fgXug0BlVnIU",
+      "status": "closed",
+      "deadline_note": "مسار سفارة اليابان في مصر لدورة 2027 أُغلق (14 مايو 2026 للبحث)؛ القادمة غير معلنة",
+      "source_url": "https://www.eg.emb-japan.go.jp/itpr_en/11_000001_00151.html?fbclid=IwAR1UIWbXcwt8gAGywiZK1lQlMckKbayr5lgo17QK8LUvs-6fgXug0BlVnIU",
+      "verified_at": "2026-12-20",
+      "notes_ar": "مصريون فقط في مسار السفارة. أقل من 35 سنة، GPA لا يقل عن 3.0. IELTS 6 موصى به بشدة لا شرط صارم. يشترط الانتماء لجامعة/جهة بحث/شركة.",
+      "min_age": null
+    },
+    {
+      "country": "Turkey",
+      "deadline": null,
+      "degree_levels": [
+        "bachelors",
+        "masters",
+        "phd"
+      ],
+      "documents": [
+        "passport",
+        "transcript",
+        "diploma",
+        "photo"
+      ],
+      "fields": [
+        "any"
+      ],
+      "funding": "full",
+      "id": "turkiye-burslari",
+      "language": null,
+      "max_age": 29,
+      "min_gpa": null,
+      "min_work_years": 0,
+      "name": "Türkiye Bursları",
+      "nationalities": [
+        "EG",
+        "any"
+      ],
+      "official_url": "https://turkiyeburslari.gov.tr/calendar",
+      "status": "upcoming",
+      "deadline_note": "مقفولة الآن؛ إعلان 2027 المؤرخ غير صادر. التقويم الرسمي الدائم: 10 يناير–20 فبراير دون سنة",
+      "source_url": "https://turkiyeburslari.gov.tr/calendar",
+      "verified_at": "2026-12-20",
+      "notes_ar": "كل الجنسيات. ماجستير: أقل من 30 سنة وتحصيل 75% على الأقل للدراسات العليا (90% للعلوم الصحية).",
+      "min_age": null
+    },
+    {
+      "country": "France",
+      "deadline": "2027-01-06",
+      "degree_levels": [
+        "masters",
+        "phd"
+      ],
+      "documents": [
+        "passport",
+        "transcript",
+        "CV",
+        "study plan"
+      ],
+      "fields": [
+        "engineering",
+        "law",
+        "economics",
+        "political science"
+      ],
+      "funding": "partial",
+      "id": "eiffel",
+      "language": null,
+      "max_age": 29,
+      "min_gpa": null,
+      "min_work_years": 0,
+      "name": "Eiffel Excellence Scholarship",
+      "nationalities": [
+        "any"
+      ],
+      "official_url": "https://www.campusfrance.org/en/france-excellence-eiffel-scholarship-program",
+      "status": "open",
+      "deadline_note": "مفتوحة (حملة 2027) عبر الجامعات الفرنسية فقط؛ 6 يناير 2027 موعد استلام Campus France من المؤسسات، ومواعيد الجامعات الداخلية أبكر",
+      "source_url": "https://www.campusfrance.org/en/france-excellence-eiffel-scholarship-program",
+      "verified_at": "2026-12-20",
+      "notes_ar": "لا تقديم مباشر من الطالب. بدل شهري ولا تغطي الرسوم الدراسية. ماجستير حتى 29 سنة، دكتوراه حتى 35. 7 مجالات أولوية.",
+      "min_age": null
+    },
+    {
+      "country": "China",
+      "deadline": "2027-01-10",
+      "degree_levels": [
+        "bachelors",
+        "masters",
+        "phd"
+      ],
+      "documents": [
+        "passport",
+        "transcript",
+        "study plan",
+        "2 recommendation letters",
+        "medical form"
+      ],
+      "fields": [
+        "engineering"
+      ],
+      "funding": "full",
+      "id": "csc",
+      "language": {
+        "type": "IELTS",
+        "min": 6.0
+      },
+      "max_age": 30,
+      "min_gpa": null,
+      "min_work_years": 0,
+      "name": "Chinese Government Scholarship (CSC)",
+      "nationalities": [
+        "EG"
+      ],
+      "official_url": "https://cdm.mohesr.gov.eg/الادارة-المركزية-للبعثات-والتمثيل-الثقافي/اعلانات-المنح/الإعلان-عن-المنح-التنافسية-المقدمة-للدولة-من-جمهورية-الصين-الشعبية-للماجستير-والدكتوراه-طبقًا-للبرنامج-التنفيذي-للعام-الدراسي-2027-2028تعلن-الادارة-المركزيه-للبعثات-عن-منح-للحصول-على-درجتى-الماجستير-و-الدكتوراه-مقدمة-من-جمهورية-الصين-الشعبية-في-المجال",
+      "status": "open",
+      "deadline_note": "مفتوحة لمصر (Type A عبر البعثات المصرية)؛ تسليم الملف الورقي حتى 10 يناير 2027، كود 8181 على campuschina.org",
+      "source_url": "https://cdm.mohesr.gov.eg/الادارة-المركزية-للبعثات-والتمثيل-الثقافي/اعلانات-المنح/الإعلان-عن-المنح-التنافسية-المقدمة-للدولة-من-جمهورية-الصين-الشعبية-للماجستير-والدكتوراه-طبقًا-للبرنامج-التنفيذي-للعام-الدراسي-2027-2028تعلن-الادارة-المركزيه-للبعثات-عن-منح-للحصول-على-درجتى-الماجستير-و-الدكتوراه-مقدمة-من-جمهورية-الصين-الشعبية-في-المجال",
+      "verified_at": "2026-12-20",
+      "notes_ar": "ماجستير/دكتوراه: مصري يعمل بجهة مدرجة بخطة البعثات وخدمة سنة على الأقل؛ العمر حتى 30 ماجستير/33 دكتوراه؛ IELTS 6. مجالات محددة في الإعلان المصري.",
+      "min_age": null
+    },
+    {
+      "country": "Australia",
+      "deadline": null,
+      "degree_levels": [
+        "masters"
+      ],
+      "documents": [
+        "passport",
+        "transcript",
+        "degree certificate",
+        "work certificate"
+      ],
+      "fields": [
+        "any"
+      ],
+      "funding": "full",
+      "id": "australia-awards",
+      "language": {
+        "min": 6.5,
+        "type": "IELTS"
+      },
+      "max_age": null,
+      "min_gpa": null,
+      "min_work_years": 5,
+      "name": "Australia Awards",
+      "nationalities": [
+        "EG"
+      ],
+      "official_url": "https://www.dfat.gov.au/people-to-people/australia-awards/participating-countries",
+      "min_age": 25,
+      "status": "closed",
+      "deadline_note": "دورة الدراسة 2027 أُغلقت 30 أبريل 2026؛ دورة 2028 غير معلنة رسميًا",
+      "source_url": "https://www.dfat.gov.au/people-to-people/australia-awards/participating-countries",
+      "verified_at": "2026-12-20",
+      "notes_ar": "مصر مؤهلة، ماجستير فقط. خبرة 5 سنوات على الأقل بعد التخرج وموظف وقت التقديم، عمر 25 على الأقل، IELTS 6.5 ولا بند أقل من 6.0."
+    },
+    {
+      "id": "nl-scholarship",
+      "name": "NL Scholarship",
+      "country": "Netherlands",
+      "degree_levels": [
+        "bachelors",
+        "masters"
+      ],
+      "fields": [
+        "any"
+      ],
+      "nationalities": [
+        "any"
+      ],
+      "min_gpa": null,
+      "language": null,
+      "max_age": null,
+      "min_age": null,
+      "min_work_years": 0,
+      "funding": "partial",
+      "documents": [
+        "passport",
+        "transcript",
+        "degree certificate",
+        "admission application"
+      ],
+      "status": "open",
+      "deadline": null,
+      "deadline_note": "مفتوحة الآن للعام 2027-2028؛ لا موعد وطني موحد — كل مؤسسة مشاركة تحدد موعدها",
+      "source_url": "https://www.studyinnl.org/finances/nl-scholarship",
+      "official_url": "https://www.studyinnl.org/finances/nl-scholarship",
+      "verified_at": "2026-12-20",
+      "notes_ar": "بديل Orange Knowledge Programme المنتهية نهائيًا في 2024. ‏€5,000 في السنة الأولى فقط وليست رسومًا كاملة. جنسية خارج EEA (المصريون مؤهلون) ودوام كامل في مؤسسة مشاركة."
+    },
+    {
+      "id": "cgrs-d",
+      "name": "Canada Graduate Research Scholarship – Doctoral (CGRS D)",
+      "country": "Canada",
+      "degree_levels": [
+        "phd"
+      ],
+      "fields": [
+        "any"
+      ],
+      "nationalities": [
+        "any"
+      ],
+      "min_gpa": null,
+      "language": null,
+      "max_age": null,
+      "min_age": null,
+      "min_work_years": 0,
+      "funding": "full",
+      "documents": [
+        "passport",
+        "transcript",
+        "research proposal",
+        "reference letters"
+      ],
+      "status": "upcoming",
+      "deadline": null,
+      "deadline_note": "دورة أكتوبر 2026 انقضت؛ الموعد السنوي المعلن للتقديم المباشر 17 أكتوبر دون سنة محددة للدورة القادمة، ومواعيد المؤسسات أبكر",
+      "source_url": "https://www.nserc-crsng.gc.ca/Students-Etudiants/PG-CS/cgrsd-besrd_eng.asp",
+      "official_url": "https://www.nserc-crsng.gc.ca/Students-Etudiants/PG-CS/cgrsd-besrd_eng.asp",
+      "verified_at": "2026-12-20",
+      "notes_ar": "خليفة Vanier المنتهية رسميًا. ‏$40,000 سنويًا لمدة 36 شهرًا. الدوليون يجب أن يكونوا مسجلين أصلًا في دكتوراه بمؤسسة كندية مؤهلة بحلول الموعد النهائي (بحد أقصى 15% من الجوائز)."
+    },
+    {
+      "country": "South Korea",
+      "deadline": null,
+      "degree_levels": [
+        "bachelors",
+        "masters",
+        "phd"
+      ],
+      "documents": [
+        "passport",
+        "transcript",
+        "personal statement",
+        "study plan",
+        "recommendation letters"
+      ],
+      "fields": [
+        "any"
+      ],
+      "funding": "full",
+      "id": "gks",
+      "language": null,
+      "max_age": 39,
+      "min_gpa": null,
+      "min_work_years": 0,
+      "name": "Global Korea Scholarship (GKS)",
+      "nationalities": [
+        "EG",
+        "any"
+      ],
+      "official_url": "https://www.studyinkorea.go.kr/ko/plan/scholarship.do",
+      "status": "closed",
+      "deadline_note": "بين الدورات: GKS-G 2026 أُغلقت وGKS-U 2027 أُغلقت؛ إعلان الدورة القادمة غير معلن بمواعيد دقيقة",
+      "source_url": "https://www.studyinkorea.go.kr/ko/plan/scholarship.do",
+      "verified_at": "2026-12-20",
+      "notes_ar": "مصر دولة شريكة. دراسات عليا: أقل من 40 سنة وGPA ‏80% على الأقل. سنة لغة كورية ممولة ضمن البرنامج.",
+      "min_age": null
+    }
+  ]
+}

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scholarship OS — مطابقة المنح وتتبع التقديم</title>
+<style>
+body{font-family:system-ui,sans-serif;margin:0;padding:16px;background:#0f172a;color:#e2e8f0}
+h1{font-size:22px} .card{background:#1e293b;border-radius:12px;padding:14px;margin:12px 0}
+label{display:block;margin:8px 0 2px;font-size:14px;color:#94a3b8}
+input,select{width:100%;padding:10px;border-radius:8px;border:1px solid #334155;background:#0f172a;color:#e2e8f0;box-sizing:border-box}
+button{background:#f59e0b;color:#111;border:0;padding:12px 18px;border-radius:10px;font-weight:700;width:100%;margin-top:12px;font-size:16px}
+button.small{width:auto;padding:8px 14px;font-size:14px;margin-top:8px}
+.score{color:#f59e0b;font-weight:800} .bad{color:#f87171} .ok{color:#4ade80}
+a{color:#38bdf8} small{color:#94a3b8} .row{display:flex;gap:8px;flex-wrap:wrap}
+</style></head><body>
+<h1>🎓 Scholarship OS</h1>
+<p><small>املأ بروفايلك، شوف المنح المناسبة بدرجة مطابقة وأسباب واضحة، احفظ اللي يعجبك وتابع تحضيره. كل حاجة بتتحفظ على جهازك بس — بدون حساب وبدون إنترنت بعد الفتح.</small></p>
+<div class="card">
+<label>الاسم</label><input id="name" value="طالب مثال">
+<label>الجنسية (كود الدولة)</label><input id="nationality" value="EG">
+<label>الدرجة المطلوبة</label><select id="degree"><option value="bachelors">بكالوريوس</option><option value="masters" selected>ماجستير</option><option value="phd">دكتوراه</option></select>
+<label>المجال</label><select id="field"><option>engineering</option><option>business</option><option>economics</option><option>public health</option><option>agriculture</option><option>law</option><option>political science</option><option>medicine</option><option>computer science</option></select>
+<label>GPA (من 4)</label><input id="gpa" type="number" step="0.01" value="3.4">
+<label>IELTS</label><input id="ielts" type="number" step="0.5" value="7">
+<label>العمر</label><input id="age" type="number" value="26">
+<label>سنوات الخبرة</label><input id="work" type="number" value="3">
+<button onclick="runMatch()">طابِق المنح</button>
+</div>
+<div id="results"></div>
+<h2>📋 طلباتي المحفوظة</h2>
+<div id="tracker"></div>
+<div class="row"><button class="small" onclick="exportJSON()">تصدير JSON</button>
+<button class="small" onclick="window.print()">طباعة / حفظ PDF</button></div>
+<p><small>✅ البيانات متحقق منها من المصادر الرسمية بتاريخ 2026-12-20، وحالة كل منحة (مفتوحة/قادمة/مقفولة) معروضة مع رابط مصدرها. المواعيد تتغير كل دورة — راجع المصدر الرسمي قبل التقديم.</small></p>
+<script>
+const SCHOLARSHIPS = [{"country": "UK", "deadline": null, "degree_levels": ["masters"], "documents": ["passport", "transcript", "degree certificate", "2 reference letters", "essays"], "fields": ["any"], "funding": "full", "id": "chevening", "language": null, "max_age": null, "min_gpa": null, "min_work_years": 2, "name": "Chevening Scholarship", "nationalities": ["EG", "any"], "official_url": "https://www.chevening.org/scholarships/application-timeline/", "status": "closed", "deadline_note": "دورة أغسطس–أكتوبر 2026 أُغلقت؛ الدورة القادمة غير معلنة رسميًا", "source_url": "https://www.chevening.org/scholarships/application-timeline/", "verified_at": "2026-12-20", "notes_ar": "لا شرط IELTS مركزي من Chevening؛ شرط اللغة تحدده الجامعة. خبرة سنتين (2,800 ساعة) وعودة لبلد المنحة سنتين.", "min_age": null}, {"country": "USA", "deadline": null, "degree_levels": ["masters"], "documents": ["passport", "transcript", "degree certificate", "TOEFL/IELTS", "personal statement"], "fields": ["any"], "funding": "full", "id": "fulbright-eg", "language": {"min": 6.5, "type": "IELTS"}, "max_age": null, "min_gpa": null, "min_work_years": 0, "name": "Fulbright Egypt (Master's)", "nationalities": ["EG"], "official_url": "https://fulbright-egypt.org/program/student/", "status": "closed", "deadline_note": "دورة AY2027-2028 مغلقة؛ الدورة القادمة غير معلنة على الموقع الرسمي", "source_url": "https://fulbright-egypt.org/program/student/", "verified_at": "2026-12-20", "notes_ar": "مصريون مقيمون في مصر. تقدير Good على الأقل (Very Good للعلوم). IELTS 6.5 أو بدائله الرسمية.", "min_age": null}, {"country": "Germany", "deadline": null, "degree_levels": ["masters", "phd"], "documents": ["passport", "transcript", "degree certificate", "work certificate", "motivation letter"], "fields": ["engineering", "business", "public health", "agriculture", "economics"], "funding": "full", "id": "daad-epos", "language": null, "max_age": null, "min_gpa": null, "min_work_years": 2, "name": "DAAD EPOS", "nationalities": ["EG", "any"], "official_url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database?detail=50076777", "status": "open", "deadline_note": "مفتوحة حسب الكورس: قائمة 2027/2028 منشورة ولا موعد مركزي — الموعد على صفحة كل كورس", "source_url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database?detail=50076777", "verified_at": "2026-12-20", "notes_ar": "التقديم للكورس مباشرة لا لـDAAD. خبرة سنتين، ونتيجة ضمن الثلث الأعلى. أهلية مصر في قائمة الدول الحالية تحتاج تأكيدًا من قائمة DAAD عند اختيار الكورس.", "min_age": null}, {"country": "EU", "deadline": null, "degree_levels": ["masters"], "documents": ["passport", "transcript", "degree certificate", "CV", "motivation letter"], "fields": ["any"], "funding": "full", "id": "erasmus-mundus", "language": null, "max_age": null, "min_gpa": null, "min_work_years": 0, "name": "Erasmus Mundus Joint Masters", "nationalities": ["any"], "official_url": "https://erasmus-plus.ec.europa.eu/opportunities/individuals/students/erasmus-mundus-joint-masters", "status": "open", "deadline_note": "نافذة التقديم المعتادة أكتوبر–يناير؛ الموعد الدقيق على موقع كل برنامج", "source_url": "https://erasmus-plus.ec.europa.eu/opportunities/individuals/students/erasmus-mundus-joint-masters", "verified_at": "2026-12-20", "notes_ar": "كل المجالات وكل الجنسيات من حيث المبدأ؛ الشروط واللغة حسب البرنامج. المنحة الكاملة لأفضل المتقدمين وليست مضمونة لكل مقبول.", "min_age": null}, {"country": "Japan", "deadline": null, "degree_levels": ["bachelors", "masters", "phd"], "documents": ["passport", "transcript", "research plan", "recommendation letter"], "fields": ["any"], "funding": "full", "id": "mext", "language": null, "max_age": 34, "min_gpa": 3.0, "min_work_years": 0, "name": "MEXT Scholarship", "nationalities": ["EG"], "official_url": "https://www.eg.emb-japan.go.jp/itpr_en/11_000001_00151.html?fbclid=IwAR1UIWbXcwt8gAGywiZK1lQlMckKbayr5lgo17QK8LUvs-6fgXug0BlVnIU", "status": "closed", "deadline_note": "مسار سفارة اليابان في مصر لدورة 2027 أُغلق (14 مايو 2026 للبحث)؛ القادمة غير معلنة", "source_url": "https://www.eg.emb-japan.go.jp/itpr_en/11_000001_00151.html?fbclid=IwAR1UIWbXcwt8gAGywiZK1lQlMckKbayr5lgo17QK8LUvs-6fgXug0BlVnIU", "verified_at": "2026-12-20", "notes_ar": "مصريون فقط في مسار السفارة. أقل من 35 سنة، GPA لا يقل عن 3.0. IELTS 6 موصى به بشدة لا شرط صارم. يشترط الانتماء لجامعة/جهة بحث/شركة.", "min_age": null}, {"country": "Turkey", "deadline": null, "degree_levels": ["bachelors", "masters", "phd"], "documents": ["passport", "transcript", "diploma", "photo"], "fields": ["any"], "funding": "full", "id": "turkiye-burslari", "language": null, "max_age": 29, "min_gpa": null, "min_work_years": 0, "name": "Türkiye Bursları", "nationalities": ["EG", "any"], "official_url": "https://turkiyeburslari.gov.tr/calendar", "status": "upcoming", "deadline_note": "مقفولة الآن؛ إعلان 2027 المؤرخ غير صادر. التقويم الرسمي الدائم: 10 يناير–20 فبراير دون سنة", "source_url": "https://turkiyeburslari.gov.tr/calendar", "verified_at": "2026-12-20", "notes_ar": "كل الجنسيات. ماجستير: أقل من 30 سنة وتحصيل 75% على الأقل للدراسات العليا (90% للعلوم الصحية).", "min_age": null}, {"country": "France", "deadline": "2027-01-06", "degree_levels": ["masters", "phd"], "documents": ["passport", "transcript", "CV", "study plan"], "fields": ["engineering", "law", "economics", "political science"], "funding": "partial", "id": "eiffel", "language": null, "max_age": 29, "min_gpa": null, "min_work_years": 0, "name": "Eiffel Excellence Scholarship", "nationalities": ["any"], "official_url": "https://www.campusfrance.org/en/france-excellence-eiffel-scholarship-program", "status": "open", "deadline_note": "مفتوحة (حملة 2027) عبر الجامعات الفرنسية فقط؛ 6 يناير 2027 موعد استلام Campus France من المؤسسات، ومواعيد الجامعات الداخلية أبكر", "source_url": "https://www.campusfrance.org/en/france-excellence-eiffel-scholarship-program", "verified_at": "2026-12-20", "notes_ar": "لا تقديم مباشر من الطالب. بدل شهري ولا تغطي الرسوم الدراسية. ماجستير حتى 29 سنة، دكتوراه حتى 35. 7 مجالات أولوية.", "min_age": null}, {"country": "China", "deadline": "2027-01-10", "degree_levels": ["bachelors", "masters", "phd"], "documents": ["passport", "transcript", "study plan", "2 recommendation letters", "medical form"], "fields": ["engineering"], "funding": "full", "id": "csc", "language": {"type": "IELTS", "min": 6.0}, "max_age": 30, "min_gpa": null, "min_work_years": 0, "name": "Chinese Government Scholarship (CSC)", "nationalities": ["EG"], "official_url": "https://cdm.mohesr.gov.eg/الادارة-المركزية-للبعثات-والتمثيل-الثقافي/اعلانات-المنح/الإعلان-عن-المنح-التنافسية-المقدمة-للدولة-من-جمهورية-الصين-الشعبية-للماجستير-والدكتوراه-طبقًا-للبرنامج-التنفيذي-للعام-الدراسي-2027-2028تعلن-الادارة-المركزيه-للبعثات-عن-منح-للحصول-على-درجتى-الماجستير-و-الدكتوراه-مقدمة-من-جمهورية-الصين-الشعبية-في-المجال", "status": "open", "deadline_note": "مفتوحة لمصر (Type A عبر البعثات المصرية)؛ تسليم الملف الورقي حتى 10 يناير 2027، كود 8181 على campuschina.org", "source_url": "https://cdm.mohesr.gov.eg/الادارة-المركزية-للبعثات-والتمثيل-الثقافي/اعلانات-المنح/الإعلان-عن-المنح-التنافسية-المقدمة-للدولة-من-جمهورية-الصين-الشعبية-للماجستير-والدكتوراه-طبقًا-للبرنامج-التنفيذي-للعام-الدراسي-2027-2028تعلن-الادارة-المركزيه-للبعثات-عن-منح-للحصول-على-درجتى-الماجستير-و-الدكتوراه-مقدمة-من-جمهورية-الصين-الشعبية-في-المجال", "verified_at": "2026-12-20", "notes_ar": "ماجستير/دكتوراه: مصري يعمل بجهة مدرجة بخطة البعثات وخدمة سنة على الأقل؛ العمر حتى 30 ماجستير/33 دكتوراه؛ IELTS 6. مجالات محددة في الإعلان المصري.", "min_age": null}, {"country": "Australia", "deadline": null, "degree_levels": ["masters"], "documents": ["passport", "transcript", "degree certificate", "work certificate"], "fields": ["any"], "funding": "full", "id": "australia-awards", "language": {"min": 6.5, "type": "IELTS"}, "max_age": null, "min_gpa": null, "min_work_years": 5, "name": "Australia Awards", "nationalities": ["EG"], "official_url": "https://www.dfat.gov.au/people-to-people/australia-awards/participating-countries", "min_age": 25, "status": "closed", "deadline_note": "دورة الدراسة 2027 أُغلقت 30 أبريل 2026؛ دورة 2028 غير معلنة رسميًا", "source_url": "https://www.dfat.gov.au/people-to-people/australia-awards/participating-countries", "verified_at": "2026-12-20", "notes_ar": "مصر مؤهلة، ماجستير فقط. خبرة 5 سنوات على الأقل بعد التخرج وموظف وقت التقديم، عمر 25 على الأقل، IELTS 6.5 ولا بند أقل من 6.0."}, {"id": "nl-scholarship", "name": "NL Scholarship", "country": "Netherlands", "degree_levels": ["bachelors", "masters"], "fields": ["any"], "nationalities": ["any"], "min_gpa": null, "language": null, "max_age": null, "min_age": null, "min_work_years": 0, "funding": "partial", "documents": ["passport", "transcript", "degree certificate", "admission application"], "status": "open", "deadline": null, "deadline_note": "مفتوحة الآن للعام 2027-2028؛ لا موعد وطني موحد — كل مؤسسة مشاركة تحدد موعدها", "source_url": "https://www.studyinnl.org/finances/nl-scholarship", "official_url": "https://www.studyinnl.org/finances/nl-scholarship", "verified_at": "2026-12-20", "notes_ar": "بديل Orange Knowledge Programme المنتهية نهائيًا في 2024. ‏€5,000 في السنة الأولى فقط وليست رسومًا كاملة. جنسية خارج EEA (المصريون مؤهلون) ودوام كامل في مؤسسة مشاركة."}, {"id": "cgrs-d", "name": "Canada Graduate Research Scholarship – Doctoral (CGRS D)", "country": "Canada", "degree_levels": ["phd"], "fields": ["any"], "nationalities": ["any"], "min_gpa": null, "language": null, "max_age": null, "min_age": null, "min_work_years": 0, "funding": "full", "documents": ["passport", "transcript", "research proposal", "reference letters"], "status": "upcoming", "deadline": null, "deadline_note": "دورة أكتوبر 2026 انقضت؛ الموعد السنوي المعلن للتقديم المباشر 17 أكتوبر دون سنة محددة للدورة القادمة، ومواعيد المؤسسات أبكر", "source_url": "https://www.nserc-crsng.gc.ca/Students-Etudiants/PG-CS/cgrsd-besrd_eng.asp", "official_url": "https://www.nserc-crsng.gc.ca/Students-Etudiants/PG-CS/cgrsd-besrd_eng.asp", "verified_at": "2026-12-20", "notes_ar": "خليفة Vanier المنتهية رسميًا. ‏$40,000 سنويًا لمدة 36 شهرًا. الدوليون يجب أن يكونوا مسجلين أصلًا في دكتوراه بمؤسسة كندية مؤهلة بحلول الموعد النهائي (بحد أقصى 15% من الجوائز)."}, {"country": "South Korea", "deadline": null, "degree_levels": ["bachelors", "masters", "phd"], "documents": ["passport", "transcript", "personal statement", "study plan", "recommendation letters"], "fields": ["any"], "funding": "full", "id": "gks", "language": null, "max_age": 39, "min_gpa": null, "min_work_years": 0, "name": "Global Korea Scholarship (GKS)", "nationalities": ["EG", "any"], "official_url": "https://www.studyinkorea.go.kr/ko/plan/scholarship.do", "status": "closed", "deadline_note": "بين الدورات: GKS-G 2026 أُغلقت وGKS-U 2027 أُغلقت؛ إعلان الدورة القادمة غير معلن بمواعيد دقيقة", "source_url": "https://www.studyinkorea.go.kr/ko/plan/scholarship.do", "verified_at": "2026-12-20", "notes_ar": "مصر دولة شريكة. دراسات عليا: أقل من 40 سنة وGPA ‏80% على الأقل. سنة لغة كورية ممولة ضمن البرنامج.", "min_age": null}];
+const STATUSES = ["saved","preparing","submitted","result"];
+const STATUS_AR = {saved:"محفوظة",preparing:"بحضّر",submitted:"اتقدمت",result:"النتيجة"};
+const CYCLE_AR = {open:"🟢 مفتوحة الآن",upcoming:"🟡 قادمة",closed:"🔴 مقفولة حاليًا"};
+let store = JSON.parse(localStorage.getItem("scholarship_os") || '{"profile":null,"applications":[]}');
+function persist(){ localStorage.setItem("scholarship_os", JSON.stringify(store)); }
+function profile(){ return {name:val("name"),nationality:val("nationality").toUpperCase(),degree_target:val("degree"),field:val("field"),gpa:+val("gpa"),ielts:+val("ielts"),age:+val("age"),work_years:+val("work")}; }
+function val(id){ return document.getElementById(id).value; }
+function check(p, s){
+  const blockers=[], reasons=[], today=new Date(); today.setHours(0,0,0,0);
+  const deadline=s.deadline?new Date(s.deadline+"T00:00:00"):null;
+  if(!s.degree_levels.includes(p.degree_target)) blockers.push("الدرجة المطلوبة: "+s.degree_levels.join("/")+" وانت عايز "+p.degree_target);
+  if(!s.nationalities.includes("any") && !s.nationalities.includes(p.nationality)) blockers.push("الجنسية "+p.nationality+" غير مؤهلة");
+  if(!s.fields.includes("any") && !s.fields.includes(p.field)) blockers.push("المجال "+p.field+" خارج مجالات المنحة");
+  if(s.min_gpa && p.gpa < s.min_gpa) blockers.push("GPA "+p.gpa+" أقل من الحد "+s.min_gpa);
+  if(s.language && p.ielts < s.language.min) blockers.push("IELTS "+p.ielts+" أقل من المطلوب "+s.language.min);
+  if(s.max_age && p.age > s.max_age) blockers.push("العمر فوق الحد "+s.max_age);
+  if(s.min_age && p.age < s.min_age) blockers.push("العمر أقل من الحد الأدنى "+s.min_age);
+  if(p.work_years < (s.min_work_years||0)) blockers.push("خبرة "+p.work_years+" سنة، المطلوب "+s.min_work_years);
+  if(deadline && deadline < today) blockers.push("الموعد النهائي فات");
+  if(blockers.length) return {eligible:false,score:0,reasons,blockers};
+  let score=50;
+  if(s.fields.includes(p.field)){score+=15;reasons.push("مجالك مطلوب صراحة في المنحة");}
+  else if(s.fields.includes("any")){score+=8;reasons.push("المنحة مفتوحة لكل المجالات");}
+  if(s.min_gpa){const m=p.gpa-s.min_gpa;score+=Math.min(15,Math.floor(m*20));reasons.push("GPA فوق الحد بـ "+m.toFixed(2));}
+  if(s.language){score+=Math.min(10,Math.floor((p.ielts-s.language.min)*10));reasons.push("IELTS فوق المطلوب");}
+  if(deadline){ const days=Math.round((deadline-today)/86400000);
+    if(days>=90){score+=10;reasons.push("وقت مريح: "+days+" يوم على الموعد النهائي");}
+    else if(days>=30){score+=5;reasons.push(days+" يوم على الموعد النهائي");}
+    else reasons.push("تنبيه: "+days+" يوم بس على الموعد النهائي"); }
+  if(s.status) reasons.push("حالة الدورة: "+(CYCLE_AR[s.status]||s.status)+" — "+(s.deadline_note||""));
+  if(s.funding==="full") reasons.push("تمويل كامل");
+  return {eligible:true,score:Math.min(100,score),reasons,blockers};
+}
+function match(p){ return SCHOLARSHIPS.map(s=>({s,...check(p,s)})).sort((a,b)=>(b.eligible-a.eligible)||(b.score-a.score)); }
+function runMatch(){
+  const p=profile(); store.profile=p; persist();
+  const res=match(p), el=res.filter(r=>r.eligible).length;
+  document.getElementById("results").innerHTML = "<h2>النتيجة: "+el+" منحة مؤهلة من "+res.length+"</h2>" + res.map(r=>{
+    const saved = store.applications.some(a=>a.scholarship_id===r.s.id);
+    const items=(r.eligible?r.reasons:r.blockers).map(x=>"<li>"+x+"</li>").join("");
+    return '<div class="card"><b>'+r.s.name+'</b> ('+r.s.country+') '+(r.eligible?'<span class="score">'+r.score+'/100</span>':'<span class="bad">غير مؤهل حاليًا</span>')
+      +'<br><small>'+(CYCLE_AR[r.s.status]||"")+' | '+(r.s.deadline?("الموعد النهائي: "+r.s.deadline):"الموعد: غير معلن/حسب البرنامج")+' | التمويل: '+(r.s.funding==="full"?"كامل":"جزئي")+'<br>'+(r.s.deadline_note||"")+'<br>'+(r.s.notes_ar||"")+'<br><a href="'+(r.s.source_url||r.s.official_url)+'" target="_blank">المصدر الرسمي</a> (تم التحقق '+r.s.verified_at+')</small><ul>'+items+'</ul>'
+      +(r.eligible?(saved?'<span class="ok">✔ محفوظة في طلباتي</span>':'<button class="small" onclick="saveApp(\''+r.s.id+'\')">احفظ وتابع التقديم</button>'):"")+'</div>';
+  }).join("");
+  renderTracker();
+}
+function saveApp(id){
+  if(store.applications.some(a=>a.scholarship_id===id)) return;
+  const s=SCHOLARSHIPS.find(x=>x.id===id);
+  store.applications.push({scholarship_id:id,name:s.name,status:"saved",deadline:s.deadline,deadline_note:s.deadline_note,saved_at:new Date().toISOString().slice(0,10),checklist:s.documents.map(d=>({doc:d,done:false})),notes:""});
+  persist(); runMatch();
+}
+function setStatus(id,st){ const a=store.applications.find(x=>x.scholarship_id===id); if(a){a.status=st;persist();renderTracker();} }
+function toggleDoc(id,i){ const a=store.applications.find(x=>x.scholarship_id===id); a.checklist[i].done=!a.checklist[i].done; persist(); renderTracker(); }
+function renderTracker(){
+  const t=document.getElementById("tracker");
+  if(!store.applications.length){ t.innerHTML="<p><small>لا طلبات محفوظة بعد — طابِق واحفظ منحة.</small></p>"; return; }
+  const today=new Date(); today.setHours(0,0,0,0);
+  t.innerHTML=[...store.applications].sort((a,b)=>a.deadline.localeCompare(b.deadline)).map(a=>{
+    const days=Math.round((new Date(a.deadline+"T00:00:00")-today)/86400000);
+    const done=a.checklist.filter(c=>c.done).length;
+    return '<div class="card"><b>'+a.name+'</b><br><small>الموعد '+a.deadline+' (باقي '+days+' يوم) | مستندات '+done+'/'+a.checklist.length+'</small><br>'
+      +'<select onchange="setStatus(\''+a.scholarship_id+'\',this.value)">'+STATUSES.map(s=>'<option value="'+s+'"'+(s===a.status?" selected":"")+'>'+STATUS_AR[s]+'</option>').join("")+'</select>'
+      +a.checklist.map((c,i)=>'<label style="color:#e2e8f0"><input type="checkbox" style="width:auto" '+(c.done?"checked":"")+' onchange="toggleDoc(\''+a.scholarship_id+'\','+i+')"> '+c.doc+'</label>').join("")+'</div>';
+  }).join("");
+}
+function exportJSON(){
+  const blob=new Blob([JSON.stringify(store,null,2)],{type:"application/json"});
+  const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download="scholarship-os-export.json"; a.click();
+}
+renderTracker();
+</script></body></html>

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZA Media — Free Social Audit for UAE Aesthetic Clinics</title>
+<meta name="description" content="ZA Media offers UAE aesthetic clinics a free one-page social audit, then a 7-day setup: reply scripts, highlight and bio order, a simple auto-reply, and a 7-day content plan.">
+<style>
+  :root{
+    --ink:#17202b; --muted:#5b6a7a; --bg:#f7f5f1; --card:#ffffff;
+    --accent:#0e7c6b; --accent-dark:#0a5f52; --gold:#c9a24b; --line:#e6e0d4;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+       background:var(--bg);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:760px;margin:0 auto;padding:0 20px}
+  header{padding:28px 0 8px;display:flex;align-items:center;gap:10px}
+  .logo{width:38px;height:38px;border-radius:10px;background:var(--accent);color:#fff;
+        display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;letter-spacing:.5px}
+  .brand{font-weight:800;font-size:19px;letter-spacing:.2px}
+  .brand small{display:block;font-weight:500;font-size:12.5px;color:var(--muted);letter-spacing:.4px;text-transform:uppercase}
+  .hero{padding:36px 0 8px}
+  .eyebrow{display:inline-block;background:#e8f2ef;color:var(--accent-dark);font-weight:700;
+           font-size:12.5px;letter-spacing:.6px;text-transform:uppercase;padding:6px 12px;border-radius:999px;margin-bottom:18px}
+  h1{font-size:clamp(30px,7vw,46px);line-height:1.12;font-weight:800;letter-spacing:-.5px}
+  h1 .hl{color:var(--accent)}
+  .sub{margin-top:16px;font-size:17.5px;color:var(--muted);max-width:34em}
+  .cta-row{margin-top:26px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+  .btn{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;
+       font-size:16.5px;padding:15px 26px;border-radius:12px;box-shadow:0 6px 18px rgba(14,124,107,.25)}
+  .btn:active{background:var(--accent-dark)}
+  .cta-note{font-size:14px;color:var(--muted)}
+  section{padding:34px 0 4px}
+  h2{font-size:24px;font-weight:800;letter-spacing:-.3px;margin-bottom:14px}
+  .grid{display:grid;grid-template-columns:1fr;gap:14px}
+  @media(min-width:640px){.grid{grid-template-columns:1fr 1fr}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+  .card .num{width:30px;height:30px;border-radius:50%;background:#f3ead3;color:#8a6d1f;
+             display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;margin-bottom:12px}
+  .card h3{font-size:16.5px;margin-bottom:6px}
+  .card p{font-size:14.5px;color:var(--muted)}
+  .steps{list-style:none;counter-reset:step}
+  .steps li{position:relative;padding:0 0 20px 52px}
+  .steps li::before{counter-increment:step;content:counter(step);position:absolute;left:0;top:0;
+    width:36px;height:36px;border-radius:50%;background:var(--ink);color:#fff;font-weight:800;
+    display:flex;align-items:center;justify-content:center;font-size:15px}
+  .steps li:not(:last-child)::after{content:"";position:absolute;left:17px;top:42px;bottom:2px;width:2px;background:var(--line)}
+  .steps h3{font-size:16.5px;margin-bottom:4px}
+  .steps p{font-size:14.5px;color:var(--muted)}
+  .price-card{background:var(--ink);color:#fff;border-radius:20px;padding:28px 24px;margin-top:6px}
+  .price-card .label{font-size:12.5px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--gold)}
+  .price{font-size:44px;font-weight:800;margin:8px 0 2px}
+  .price small{font-size:16px;font-weight:600;color:#b9c4d0}
+  .price-card p{color:#c7d0da;font-size:15px}
+  .price-card ul{list-style:none;margin:18px 0 22px}
+  .price-card li{padding:7px 0 7px 28px;position:relative;font-size:15px;border-top:1px solid rgba(255,255,255,.12)}
+  .price-card li::before{content:"✓";position:absolute;left:2px;color:var(--gold);font-weight:800}
+  .btn-light{background:#fff;color:var(--ink);box-shadow:none}
+  .faq details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:10px}
+  .faq summary{font-weight:700;font-size:15.5px;cursor:pointer}
+  .faq p{margin-top:8px;font-size:14.5px;color:var(--muted)}
+  footer{padding:38px 0 44px;margin-top:30px;border-top:1px solid var(--line);
+         font-size:13.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between}
+  footer a{color:var(--accent-dark);font-weight:600;text-decoration:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="logo">ZA</div>
+    <div class="brand">ZA Media<small>Social setup for aesthetic clinics</small></div>
+    <a href="/ar.html" style="margin-left:auto;color:var(--accent-dark);text-decoration:none;font-weight:700;border:1px solid var(--line);padding:6px 14px;border-radius:999px;font-size:14px;background:#fff">العربية</a>
+  </header>
+
+  <div class="hero">
+    <span class="eyebrow">For aesthetic clinics in the UAE</span>
+    <h1>Your clinic's Instagram, set up to turn enquiries into <span class="hl">booked appointments</span>.</h1>
+    <p class="sub">Start with a free one-page social audit of your clinic's profile. If it's useful, we set up the fixes for you over 7 days — no retainer, no long contract, one fixed price.</p>
+    <div class="cta-row">
+      <a class="btn" href="mailto:contact@example.com?subject=Free%20audit&body=Hello%20ZA%20Media%2C%0A%0APlease%20send%20us%20the%20free%20one-page%20social%20audit%20for%20our%20clinic.%0A%0AClinic%20name%3A%0AInstagram%20handle%3A%0ACity%3A%0A">Get my free audit</a>
+      <span class="cta-note">Free, one page, no obligation.<br>Just tell us your clinic name and Instagram handle.</span>
+    </div>
+  </div>
+
+  <section>
+    <h2>What the free audit covers</h2>
+    <div class="grid">
+      <div class="card"><div class="num">1</div><h3>Bio &amp; highlights</h3><p>Whether a new visitor can tell in seconds what you treat, where you are, and how to book.</p></div>
+      <div class="card"><div class="num">2</div><h3>Enquiry handling</h3><p>How fast and how consistently DMs and comments get answered — and where enquiries go quiet.</p></div>
+      <div class="card"><div class="num">3</div><h3>Offers &amp; next step</h3><p>Whether your posts and stories give people one clear next step toward an appointment.</p></div>
+      <div class="card"><div class="num">4</div><h3>Follow-up gaps</h3><p>What happens to someone who asked about a price but never booked — and how to win them back.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>How it works</h2>
+    <ol class="steps">
+      <li><h3>Ask for the audit</h3><p>Email us your clinic name and Instagram handle. The audit is free and arrives as a single page you can read in five minutes.</p></li>
+      <li><h3>Decide with the audit in hand</h3><p>Keep the findings whether or not you continue. If you'd like the fixes done for you, say the word.</p></li>
+      <li><h3>7-day setup</h3><p>Over one week we install the reply scripts, reorder your bio and highlights, set up a simple auto-reply, and hand you a 7-day content plan your team can run.</p></li>
+    </ol>
+  </section>
+
+  <section>
+    <div class="price-card">
+      <div class="label">7-day setup · fixed price</div>
+      <div class="price">$250 <small>total</small></div>
+      <p>50% deposit to start, 50% on delivery. No retainer and no commitment beyond the setup.</p>
+      <ul>
+        <li>Reply scripts for common enquiries and price questions</li>
+        <li>Highlight and bio order, restructured for booking</li>
+        <li>A simple auto-reply so no enquiry waits unanswered</li>
+        <li>A 7-day content plan your team can follow</li>
+      </ul>
+      <a class="btn btn-light" href="mailto:contact@example.com?subject=Free%20audit&body=Hello%20ZA%20Media%2C%0A%0APlease%20send%20us%20the%20free%20one-page%20social%20audit%20for%20our%20clinic.%0A%0AClinic%20name%3A%0AInstagram%20handle%3A%0ACity%3A%0A">Start with the free audit</a>
+    </div>
+  </section>
+
+  <section class="faq">
+    <h2>Questions</h2>
+    <details><summary>Is the audit really free?</summary><p>Yes. It's one page, sent by email, with no obligation. It exists so you can judge the work before paying anything.</p></details>
+    <details><summary>What do you need from us?</summary><p>Your clinic name and Instagram handle for the audit. For the setup, a short list of your treatments and prices so the reply scripts are accurate.</p></details>
+    <details><summary>How is payment handled?</summary><p>$250 total for the 7-day setup: 50% deposit to start and 50% on delivery. We'll confirm the exact payment route with you by email before anything begins.</p></details>
+    <details><summary>Do we need to sign a contract or retainer?</summary><p>No. It's a one-time, fixed-price setup. Anything beyond it is a separate conversation, only if you ask.</p></details>
+  </section>
+
+  <footer>
+    <span>ZA Media — social setup for aesthetic clinics in the UAE.</span>
+    <a href="mailto:contact@example.com?subject=Free%20audit">contact@example.com</a>
+  </footer>
+
+</div>
+</body>
+</html>

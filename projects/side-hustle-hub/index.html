@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f766e">
+<title>Side Hustle Hub — فلتر الفرص</title>
+<meta name="description" content="فلتر فرص دخل جانبي واقعية لمصر والخليج، من التليفون وبصفر ميزانية، مع خطة بداية 7 أيام.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="فلتر الفرص — Side Hustle Hub">
+<meta property="og:description" content="30 فرصة دخل جانبي واقعية لمصر والخليج، بتتفلتر على وقتك ومهارتك وبصفر ميزانية، مع خطة 7 أيام جاهزة للنسخ.">
+<meta property="og:url" content="https://side-hustle-hub-six.vercel.app/">
+<meta property="og:locale" content="ar_EG">
+<meta name="twitter:card" content="summary">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <h1>فلتر الفرص</h1>
+  <p>فرص دخل جانبي واقعية لمصر والخليج — من تليفونك، وبصفر ميزانية. التقديرات واقعية لا وعود.</p>
+</header>
+
+<section class="filters" aria-label="الفلاتر">
+  <label>وقتك يوميًا
+    <select id="f-minutes">
+      <option value="30">30 دقيقة</option>
+      <option value="60" selected>ساعة</option>
+      <option value="120">ساعتين</option>
+      <option value="999">أكثر من ساعتين</option>
+    </select>
+  </label>
+  <label>مهارتك الأقرب
+    <select id="f-skill">
+      <option value="any" selected>أي مهارة</option>
+      <option value="none">بدون مهارة خاصة</option>
+      <option value="writing">كتابة</option>
+      <option value="design">تصميم / مونتاج</option>
+      <option value="tech">تقنية / تنظيم</option>
+      <option value="sales">مبيعات / تواصل</option>
+      <option value="social">سوشيال ميديا</option>
+      <option value="teaching">تعليم</option>
+    </select>
+  </label>
+  <label>أول دخل خلال
+    <select id="f-speed">
+      <option value="7">أسبوع</option>
+      <option value="14">أسبوعين</option>
+      <option value="30" selected>شهر</option>
+      <option value="999">أي مدة</option>
+    </select>
+  </label>
+  <label>الفئة
+    <select id="f-category"><option value="any" selected>كل الفئات</option></select>
+  </label>
+  <label class="check"><input type="checkbox" id="f-zero" checked> صفر تكلفة فقط</label>
+  <label class="check"><input type="checkbox" id="f-favs"> المفضلة فقط ★</label>
+  <input id="f-query" type="search" placeholder="ابحث: عيادات، كتابة، متاجر…" aria-label="بحث">
+</section>
+
+<p id="count" class="count" role="status"></p>
+<main id="list" class="list"></main>
+<p id="empty" class="empty" hidden>لا فرص مطابقة. جرّب تخفيف فلتر واحد (الوقت أو سرعة الدخل).</p>
+
+<section id="plan-box" class="plan" hidden>
+  <h2 id="plan-title"></h2>
+  <pre id="plan-text"></pre>
+  <div class="row">
+    <button id="copy-plan" type="button">نسخ الخطة</button>
+    <button id="close-plan" type="button" class="ghost">إغلاق</button>
+  </div>
+  <p id="copy-msg" class="copy-msg" role="status"></p>
+</section>
+
+<section class="cta" aria-label="شارك واطلب خطة مخصصة">
+  <h2>عجبتك الأداة؟</h2>
+  <p>شاركها مع حد وقته ضيق ويدوّر على دخل جانبي واقعي. ولو عايز خطة بداية مخصصة على وقتك ومهارتك بالظبط (149 جنيه، دفعة واحدة)، انسخ رسالة الطلب وابعتها لصاحبة الأداة.</p>
+  <div class="row">
+    <button id="share-btn" type="button">شارك الأداة</button>
+    <button id="order-btn" type="button" class="ghost">انسخ رسالة طلب خطة مخصصة</button>
+  </div>
+  <p id="cta-msg" class="copy-msg" role="status"></p>
+</section>
+
+<footer>
+  <p>النقاط شفافة: سرعة أول دخل 35 + صفر تكلفة 20 + ملاءمة الوقت 20 + ملاءمة المهارة 25.
+  أي فرصة تطلب منك دفع رسوم مقدمًا أو تحويل فلوس لشخص مجهول = نصب، تجاهلها.</p>
+</footer>
+
+<script src="data.js"></script>
+<script src="logic.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZE Social Pilot — متتبع العملاء (Offline)</title>
+<style>
+  body{font-family:system-ui,sans-serif;margin:16px;background:#111;color:#eee}
+  h1{font-size:20px} p{color:#bbb;font-size:14px}
+  input,select,button{padding:10px;margin:4px;border-radius:8px;border:1px solid #444;background:#1c1c1c;color:#eee;font-size:15px}
+  button{background:#2e7d32;border:none;cursor:pointer}
+  table{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}
+  td,th{border:1px solid #333;padding:8px;text-align:right}
+  .del{background:#7d2e2e}
+</style>
+</head>
+<body>
+<h1>ZE Social Pilot — متتبع العملاء</h1>
+<p>بيشتغل offline بالكامل، البيانات بتتحفظ على الجهاز ده بس (localStorage). البايلوت: 14 يوم، $250 ($125+$125).</p>
+<div>
+  <input id="name" placeholder="اسم العميل / النشاط">
+  <input id="country" placeholder="الدولة">
+  <select id="status">
+    <option>new</option><option>contacted</option><option>replied</option>
+    <option>qualified</option><option>accepted</option><option>active</option>
+    <option>completed</option><option>rejected</option><option>no-reply</option>
+  </select>
+  <input id="paid" type="number" min="0" max="250" step="125" placeholder="المدفوع $ (0/125/250)">
+  <input id="next" placeholder="الخطوة الجاية">
+  <button onclick="add()">إضافة</button>
+  <button onclick="exportCsv()">تصدير CSV</button>
+</div>
+<table><thead><tr><th>العميل</th><th>الدولة</th><th>الحالة</th><th>المدفوع $</th><th>الخطوة الجاية</th><th></th></tr></thead>
+<tbody id="rows"></tbody></table>
+<script>
+const KEY='ze-pilot-clients-v1';
+let data=JSON.parse(localStorage.getItem(KEY)||'[]');
+function save(){localStorage.setItem(KEY,JSON.stringify(data));render();}
+function render(){
+  document.getElementById('rows').innerHTML=data.map((r,i)=>
+    `<tr><td>${esc(r.name)}</td><td>${esc(r.country)}</td><td>${esc(r.status)}</td><td>${esc(r.paid)}</td><td>${esc(r.next)}</td><td><button class="del" onclick="del(${i})">حذف</button></td></tr>`).join('');
+}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function add(){
+  const name=document.getElementById('name').value.trim();
+  if(!name){alert('اكتب اسم العميل الأول');return;}
+  data.push({name,country:document.getElementById('country').value.trim(),
+    status:document.getElementById('status').value,
+    paid:document.getElementById('paid').value||'0',
+    next:document.getElementById('next').value.trim()});
+  document.getElementById('name').value='';document.getElementById('next').value='';
+  save();
+}
+function del(i){data.splice(i,1);save();}
+function exportCsv(){
+  const head='client_name,country,status,total_paid_usd,next_step\n';
+  const body=data.map(r=>[r.name,r.country,r.status,r.paid,r.next].map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\n');
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([head+body],{type:'text/csv'}));
+  a.download='ze-pilot-clients.csv';a.click();URL.revokeObjectURL(a.href);
+}
+render();
+</script>
+</body>
+</html>
